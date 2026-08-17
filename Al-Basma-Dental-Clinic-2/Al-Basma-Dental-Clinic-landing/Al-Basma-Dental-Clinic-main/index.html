@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Al-Basma Dental Clinic Management System - A comprehensive web-based platform for managing dental clinic operations, appointments, patient records, and billing.">
+  <meta name="keywords"
+    content="dental clinic, clinic management, appointment system, patient records, dental software, Gaza, Palestine">
+  <meta name="author" content="Al-Basma Dental Clinic">
+  <title>Al-Basma Dental Clinic Management System</title>
+
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!--  
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body id="top">
+
+  <!-- 
+    - #HEADER
+  -->
+
+  <header class="header">
+
+    <div class="header-top">
+      <div class="container">
+
+        <ul class="contact-list">
+
+          <li class="contact-item">
+            <ion-icon name="mail-outline"></ion-icon>
+
+            <a href="mailto:info@albasma-clinic.com" class="contact-link">info@albasma-clinic.com</a>
+          </li>
+
+          <li class="contact-item">
+            <ion-icon name="call-outline"></ion-icon>
+
+            <a href="tel:+962700000000" class="contact-link">+962-7-0000-0000</a>
+          </li>
+
+        </ul>
+
+        <ul class="social-list">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-youtube"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="header-bottom" data-header>
+      <div class="container">
+
+        <a href="#home" class="logo">Al‑Basma Clinic</a>
+
+        <nav class="navbar container" data-navbar>
+          <ul class="navbar-list">
+
+            <li>
+              <a href="#home" class="navbar-link" data-nav-link>Home</a>
+            </li>
+
+            <li>
+              <a href="#service" class="navbar-link" data-nav-link>Clinic Services</a>
+            </li>
+
+            <li>
+              <a href="#about" class="navbar-link" data-nav-link>About System</a>
+            </li>
+
+            <li>
+              <a href="#modules" class="navbar-link" data-nav-link>System Modules</a>
+            </li>
+
+            <li>
+              <a href="#contact" class="navbar-link" data-nav-link>Contact</a>
+            </li>
+
+          </ul>
+        </nav>
+
+        <div class="header-actions" id="header-actions">
+          <a href="login.html" class="btn btn-login" id="login-btn">Login</a>
+          <a href="#appointments" class="btn">Manage Appointments</a>
+          <button class="btn btn-logout" id="logout-btn" style="display: none;">Sign Out</button>
+        </div>
+
+        <button class="nav-toggle-btn" aria-label="Toggle menu" data-nav-toggler>
+          <ion-icon name="menu-sharp" aria-hidden="true" class="menu-icon"></ion-icon>
+          <ion-icon name="close-sharp" aria-hidden="true" class="close-icon"></ion-icon>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+
+
+
+
+
+  <main>
+    <article>
+
+      <!-- 
+        - #HERO
+      -->
+
+      <section class="section hero" id="home" style="background-image: url('./assets/images/hero-bg.png')"
+        aria-label="hero">
+        <div class="container">
+
+          <div class="hero-content">
+
+            <p class="section-subtitle">Welcome to Al‑Basma Dental Clinic</p>
+
+            <h1 class="h1 hero-title">Advanced Dental Clinic Management System</h1>
+
+            <p class="hero-text">
+              Streamline your dental clinic operations with our comprehensive management system. Schedule appointments,
+              manage patient records, track treatments, and handle billing all in one intuitive platform designed for
+              modern dental practices.
+            </p>
+
+            <form action="" class="hero-form" id="quick-appointment-form">
+              <input type="text" name="patient_name" aria-label="patient name" placeholder="Patient name" required
+                class="email-field">
+
+              <button type="submit" class="btn">Add Quick Appointment</button>
+            </form>
+
+          </div>
+
+          <figure class="hero-banner">
+            <img src="./assets/images/doctor-omar.png" width="587" height="839" alt="Dr. Omar Al-Zahra - Expert Dentist"
+              class="w-100">
+          </figure>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #SYSTEM OVERVIEW
+      -->
+
+      <section class="section system-overview" id="modules" aria-label="system overview">
+        <div class="container">
+
+          <p class="section-subtitle text-center">System Overview</p>
+
+          <h2 class="h2 section-title text-center">Core Modules in Al‑Basma DMS</h2>
+
+          <ul class="overview-list">
+
+            <li class="overview-card">
+              <h3 class="h3 overview-title">Appointments Management</h3>
+              <p class="card-text">
+                Efficiently schedule, reschedule, and manage patient appointments with real-time status updates. Track
+                appointment
+                history and send automated reminders to reduce no-shows.
+              </p>
+            </li>
+
+            <li class="overview-card">
+              <h3 class="h3 overview-title">Patient Records</h3>
+              <p class="card-text">
+                Maintain comprehensive patient profiles with complete medical history, treatment records, X-rays, and
+                notes.
+                Quick search and filter capabilities for easy access to patient information.
+              </p>
+            </li>
+
+            <li class="overview-card">
+              <h3 class="h3 overview-title">Doctors & Rooms</h3>
+              <p class="card-text">
+                Smart scheduling system that automatically assigns doctors and treatment rooms to prevent
+                double-booking.
+                Optimize resource utilization and reduce scheduling conflicts.
+              </p>
+            </li>
+
+            <li class="overview-card">
+              <h3 class="h3 overview-title">Billing & Payments</h3>
+              <p class="card-text">
+                Complete billing management with payment tracking, invoice generation, and financial reports. Monitor
+                payment
+                status (Unpaid, Partially Paid, Paid) for each visit and generate comprehensive financial summaries.
+              </p>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #SERVICE
+      -->
+
+      <section class="section service" id="service" aria-label="service">
+        <div class="container">
+
+          <p class="section-subtitle text-center">Clinic Services</p>
+
+          <h2 class="h2 section-title text-center">Dental Care We Provide</h2>
+
+          <ul class="service-list">
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-icon-1.png" width="100" height="100" loading="lazy"
+                    alt="service icon" class="w-100">
+                </div>
+
+                <div>
+                  <h3 class="h3 card-title">Root Canal Treatment</h3>
+
+                  <p class="card-text">
+                    Professional root canal therapy to save infected teeth and relieve pain. Our experienced dentists
+                    use advanced techniques for optimal results.
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-icon-2.png" width="100" height="100" loading="lazy"
+                    alt="service icon" class="w-100">
+                </div>
+
+                <div>
+                  <h3 class="h3 card-title">Teeth Alignment</h3>
+
+                  <p class="card-text">
+                    Modern orthodontic solutions including braces and clear aligners to straighten teeth and improve
+                    your smile. Customized treatment plans for all ages.
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-icon-3.png" width="100" height="100" loading="lazy"
+                    alt="service icon" class="w-100">
+                </div>
+
+                <div>
+                  <h3 class="h3 card-title">Cosmetic Dentistry</h3>
+
+                  <p class="card-text">
+                    Transform your smile with teeth whitening, veneers, and cosmetic bonding. Achieve a brighter, more
+                    confident smile with our aesthetic treatments.
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li class="service-banner">
+              <figure>
+                <img src="./assets/images/service-banner.png" width="409" height="467" loading="lazy"
+                  alt="service banner" class="w-100">
+              </figure>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-icon-4.png" width="100" height="100" loading="lazy"
+                    alt="service icon" class="w-100">
+                </div>
+
+                <div>
+                  <h3 class="h3 card-title">Oral Hygiene & Cleaning</h3>
+
+                  <p class="card-text">
+                    Professional dental cleanings and preventive care to maintain healthy teeth and gums. Regular
+                    check-ups help prevent dental problems before they start.
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-icon-5.png" width="100" height="100" loading="lazy"
+                    alt="service icon" class="w-100">
+                </div>
+
+                <div>
+                  <h3 class="h3 card-title">Dental Consultation</h3>
+
+                  <p class="card-text">
+                    Expert dental consultations and second opinions. Our specialists provide comprehensive evaluations
+                    and personalized treatment recommendations.
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-icon-6.png" width="100" height="100" loading="lazy"
+                    alt="service icon" class="w-100">
+                </div>
+
+                <div>
+                  <h3 class="h3 card-title">Cavity Detection & Treatment</h3>
+
+                  <p class="card-text">
+                    Early detection and treatment of cavities using advanced diagnostic tools. Minimally invasive
+                    procedures to preserve healthy tooth structure.
+                  </p>
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #ABOUT / SYSTEM DESCRIPTION
+      -->
+
+      <section class="section about" id="about" aria-label="about">
+        <div class="container">
+
+          <figure class="about-banner">
+            <img src="./assets/images/blog-3.png" width="470" height="538" loading="lazy"
+              alt="About Al-Basma Dental Clinic Management System" class="w-100">
+          </figure>
+
+          <div class="about-content">
+
+            <p class="section-subtitle">About The System</p>
+
+            <h2 class="h2 section-title">Designed For Modern Dental Clinics</h2>
+
+            <p class="section-text section-text-1">
+              Al‑Basma Dental Clinic Management System is a comprehensive web-based platform designed to streamline
+              all aspects of dental clinic operations. From patient registration and appointment scheduling to treatment
+              tracking and billing management, our system provides a complete solution for modern dental practices.
+            </p>
+
+            <p class="section-text">
+              Built with modern web technologies (HTML, CSS, and JavaScript), this system offers an intuitive interface
+              that simplifies daily tasks. Manage appointments in real-time, maintain detailed patient records, assign
+              treatments to specific doctors, and track payment status—all from a single, user-friendly dashboard.
+            </p>
+
+            <a href="#appointments" class="btn">Explore Appointment Module</a>
+
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #DOCTOR
+      -->
+
+      <section class="section doctor" id="doctor" aria-label="doctor">
+        <div class="container">
+
+          <p class="section-subtitle text-center">Our Doctors</p>
+
+          <h2 class="h2 section-title text-center">Expert Team at Al‑Basma</h2>
+
+          <ul class="has-scrollbar">
+
+            <li class="scrollbar-item">
+              <div class="doctor-card">
+
+                <div class="card-banner img-holder" style="--width: 460; --height: 500;">
+                  <img src="./assets/images/doctor-ahmad.png" width="460" height="500" loading="lazy"
+                    alt="Dr. Ahmad Al-Masri" class="img-contain">
+                </div>
+
+                <h3 class="h3">
+                  <a href="#" class="card-title">Dr. Ahmad Al-Masri</a>
+                </h3>
+
+                <p class="card-subtitle">Dentist</p>
+
+                <ul class="card-social-list">
+
+                  <li>
+                    <a href="#" class="card-social-link" title="LinkedIn">
+                      <ion-icon name="logo-linkedin"></ion-icon>
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="#" class="card-social-link" title="WhatsApp">
+                      <ion-icon name="logo-whatsapp"></ion-icon>
+                    </a>
+                  </li>
+
+                </ul>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="doctor-card">
+
+                <div class="card-banner img-holder" style="--width: 460; --height: 500;">
+                  <img src="./assets/images/doctor-khalid.png" width="460" height="500" loading="lazy"
+                    alt="Dr. Khalid Al-Hamad" class="img-contain">
+                </div>
+
+                <h3 class="h3">
+                  <a href="#" class="card-title">Dr. Khalid Al-Hamad</a>
+                </h3>
+
+                <p class="card-subtitle">Dentist</p>
+
+                <ul class="card-social-list">
+
+                  <li>
+                    <a href="#" class="card-social-link" title="LinkedIn">
+                      <ion-icon name="logo-linkedin"></ion-icon>
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="#" class="card-social-link" title="WhatsApp">
+                      <ion-icon name="logo-whatsapp"></ion-icon>
+                    </a>
+                  </li>
+
+                </ul>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="doctor-card">
+
+                <div class="card-banner img-holder" style="--width: 460; --height: 500;">
+                  <img src="./assets/images/doctor-omar.png" width="460" height="500" loading="lazy"
+                    alt="Dr. Omar Al-Zahra" class="img-contain">
+                </div>
+
+                <h3 class="h3">
+                  <a href="#" class="card-title">Dr. Omar Al-Zahra</a>
+                </h3>
+
+                <p class="card-subtitle">Dentist</p>
+
+                <ul class="card-social-list">
+
+                  <li>
+                    <a href="#" class="card-social-link" title="LinkedIn">
+                      <ion-icon name="logo-linkedin"></ion-icon>
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="#" class="card-social-link" title="WhatsApp">
+                      <ion-icon name="logo-whatsapp"></ion-icon>
+                    </a>
+                  </li>
+
+                </ul>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #APPOINTMENT MANAGEMENT
+      -->
+
+      <section class="section appointments" id="appointments" aria-label="appointments management">
+        <div class="container">
+
+          <p class="section-subtitle text-center">Appointments Module</p>
+
+          <h2 class="h2 section-title text-center">Daily Schedule Board</h2>
+
+          <div class="appointments-grid">
+
+            <form class="appointments-form" id="appointments-form">
+              <h3 class="h3">Create New Appointment</h3>
+
+              <div class="form-field">
+                <label for="appt-patient">Patient Name</label>
+                <input type="text" id="appt-patient" name="patient" required placeholder="e.g. Ahmad Salah">
+              </div>
+
+              <div class="form-field">
+                <label for="appt-doctor">Doctor</label>
+                <select id="appt-doctor" name="doctor_id" required>
+                  <option value="">Select a doctor</option>
+                </select>
+              </div>
+
+              <div class="form-field form-inline">
+                <div>
+                  <label for="appt-date">Date</label>
+                  <input type="date" id="appt-date" name="date" required>
+                </div>
+                <div>
+                  <label for="appt-time">Time</label>
+                  <input type="time" id="appt-time" name="time" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="appt-reason">Reason</label>
+                <input type="text" id="appt-reason" name="reason" required placeholder="e.g. Teeth cleaning">
+              </div>
+
+              <button type="submit" class="btn" style="width: 100%; margin-block-start: 10px;">Save Appointment</button>
+            </form>
+
+            <div class="appointments-table-wrapper">
+              <div class="appointments-table-header">
+                <h3 class="h3">مواعيد المريض</h3>
+                <button type="button" class="btn btn-ghost" id="clear-appointments-btn" style="display: none;">Clear
+                  All</button>
+              </div>
+
+              <div class="table-scroll">
+                <table class="appointments-table" aria-label="appointments table">
+                  <thead>
+                    <tr>
+                      <th>Doctor</th>
+                      <th>Date</th>
+                      <th>Time</th>
+                      <th>Service</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="appointments-body">
+                    <!-- rows rendered via JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="appointments-hint">
+                <strong>Note:</strong> Appointment data is stored locally in your browser for demonstration purposes.
+                In a production environment, this would be securely stored on a server database.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #CTA
+      -->
+
+      <section class="section cta" aria-label="cta">
+        <div class="container">
+
+          <figure class="cta-banner">
+            <img src="./assets/images/doctor-khalid.png" width="1056" height="1076" loading="lazy"
+              alt="Dr. Khalid Al-Hamad - Expert Dentist" class="w-100">
+          </figure>
+
+          <div class="cta-content">
+
+            <p class="section-subtitle">Book Your Appointment Today</p>
+
+            <h2 class="h2 section-title">We're Here to Help You Achieve a Healthy, Beautiful Smile</h2>
+
+            <a href="#appointments" class="btn">Schedule Your Visit</a>
+
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #BLOG
+      -->
+
+      <section class="section blog" id="blog" aria-label="blog">
+        <div class="container">
+
+          <p class="section-subtitle text-center">Our Blog</p>
+
+          <h2 class="h2 section-title text-center">Latest Blog & News</h2>
+
+          <ul class="blog-list">
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
+                  <img src="./assets/images/blog-1.png" width="1180" height="800" loading="lazy"
+                    alt="Essential Tips for Maintaining Healthy Teeth and Gums" class="img-cover">
+
+                  <div class="card-badge">
+                    <ion-icon name="calendar-outline"></ion-icon>
+
+                    <time class="time" datetime="2025-01-15">15th January 2025</time>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h3">
+                    <a href="#" class="card-title">Essential Tips for Maintaining Healthy Teeth and Gums</a>
+                  </h3>
+
+                  <p class="card-text">
+                    Get professional guidance from our experienced dental team on maintaining excellent oral hygiene.
+                    Learn
+                    effective brushing and flossing techniques, dietary recommendations, and preventive care strategies
+                    to
+                    protect your teeth and gums.
+                  </p>
+
+                  <a href="#" class="card-link">Read More</a>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
+                  <img src="./assets/images/blog-2.png" width="1180" height="800" loading="lazy"
+                    alt="Understanding Root Canal Treatment: What to Expect" class="img-cover">
+
+                  <div class="card-badge">
+                    <ion-icon name="calendar-outline"></ion-icon>
+
+                    <time class="time" datetime="2025-01-08">8th January 2025</time>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h3">
+                    <a href="#" class="card-title">Understanding Root Canal Treatment: What to Expect</a>
+                  </h3>
+
+                  <p class="card-text">
+                    Our expert dentists explain the root canal treatment process step-by-step. Understand when this
+                    procedure
+                    is necessary, what happens during the treatment, recovery expectations, and how it can save your
+                    natural tooth.
+                  </p>
+
+                  <a href="#" class="card-link">Read More</a>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
+                  <img src="./assets/images/blog-3.png" width="1180" height="800" loading="lazy"
+                    alt="The Benefits of Regular Dental Check-ups" class="img-cover">
+
+                  <div class="card-badge">
+                    <ion-icon name="calendar-outline"></ion-icon>
+
+                    <time class="time" datetime="2024-12-28">28th December 2024</time>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h3">
+                    <a href="#" class="card-title">The Benefits of Regular Dental Check-ups</a>
+                  </h3>
+
+                  <p class="card-text">
+                    Learn why regular dental examinations and X-rays are essential for early detection of problems. Our
+                    preventive
+                    care approach helps identify issues before they become serious, ensuring optimal oral health and a
+                    beautiful smile.
+                  </p>
+
+                  <a href="#" class="card-link">Read More</a>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+      <!-- 
+        - #CONTACT
+      -->
+
+      <section class="section contact" id="contact" aria-label="contact">
+        <div class="container">
+
+          <p class="section-subtitle text-center">Contact Us</p>
+
+          <h2 class="h2 section-title text-center">Get In Touch</h2>
+
+          <div class="contact-container">
+            <div class="contact-card">
+              <form class="contact-form" id="contact-form">
+                <div class="form-field">
+                  <label for="contact-name">Name</label>
+                  <input type="text" id="contact-name" name="name" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Email</label>
+                  <input type="email" id="contact-email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Message</label>
+                  <textarea id="contact-message" name="message" required placeholder="Enter your message"
+                    rows="6"></textarea>
+                </div>
+
+                <button type="submit" class="btn contact-submit-btn">Send Message</button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+
+
+
+  <!-- 
+    - #FOOTER
+  -->
+
+  <footer class="footer">
+
+    <div class="footer-top section">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="#home" class="logo">Al‑Basma Clinic</a>
+
+          <p class="footer-text">
+            Al‑Basma Dental Clinic Management System provides comprehensive solutions for modern dental practices.
+            Streamline your clinic operations with our intuitive platform designed to enhance patient care and improve
+            efficiency.
+          </p>
+
+          <div class="schedule">
+            <div class="schedule-icon">
+              <ion-icon name="time-outline"></ion-icon>
+            </div>
+
+            <span class="span">
+              Saturday - Thursday:<br>
+              9:00am - 9:00pm
+            </span>
+          </div>
+
+        </div>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title">Quick Links</p>
+          </li>
+
+          <li>
+            <a href="#home" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Home</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#about" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">About System</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#service" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Clinic Services</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#modules" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">System Modules</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#doctor" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Our Doctors</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#blog" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">News & Updates</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title">Clinic Services</p>
+          </li>
+
+          <li>
+            <a href="#service" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Root Canal</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#service" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Alignment Teeth</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#service" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Cosmetic Teeth</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#service" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Oral Hygiene</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#service" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Live Advisory</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#service" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+
+              <span class="span">Cavity Inspection</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title" id="contact">Contact Us</p>
+          </li>
+
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <address class="item-text">
+              Al-Basma Dental Clinic,<br>
+              Gaza, Palestine
+            </address>
+          </li>
+
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="call-outline"></ion-icon>
+            </div>
+
+            <a href="tel:+970592000000" class="footer-link">+970-592-000-000</a>
+          </li>
+
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <a href="mailto:info@albasma-clinic.com" class="footer-link">info@albasma-clinic.com</a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          &copy; 2025 Al‑Basma Dental Clinic Management System. All Rights Reserved.
+        </p>
+
+        <ul class="social-list">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+  </footer>
+
+
+
+
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
+    <ion-icon name="caret-up" aria-hidden="true"></ion-icon>
+  </a>
+
+  <!-- 
+    - #AUTH MODAL
+  -->
+  <div class="auth-modal" id="auth-modal">
+    <div class="auth-modal-overlay"></div>
+    <div class="auth-modal-content">
+      <button class="auth-modal-close" id="auth-modal-close" aria-label="Close modal">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <div class="auth-modal-body">
+        <h3 class="auth-modal-title">
+          <ion-icon name="lock-closed-outline" class="auth-modal-icon-inline"></ion-icon>
+          Authentication Required
+        </h3>
+        <p class="auth-modal-text">You must be logged in to book an appointment. Please register or login to continue.
+        </p>
+        <div class="auth-modal-actions">
+          <a href="signup.html" class="btn">Sign Up</a>
+          <a href="login.html" class="btn btn-ghost">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- 
+    - custom js link
+  -->
+  <script src="./assets/js/auth.js" defer></script>
+  <script src="./assets/js/script.js" defer></script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

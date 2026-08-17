@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - Al-Basma Clinic</title>
+    <link rel="stylesheet" href="../css/admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-tooth"></i>
+                <span>Al-Basma</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#appointments" data-page="appointments">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>المواعيد</span>
+                        <span class="badge" id="appointments-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#patients" data-page="patients">
+                        <i class="fas fa-users"></i>
+                        <span>المرضى</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#doctors" data-page="doctors">
+                        <i class="fas fa-user-md"></i>
+                        <span>الأطباء</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title" id="page-title">لوحة التحكم</h2>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="بحث...">
+                </div>
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                <div class="user-profile">
+                    <div class="profile-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="profile-name" id="profile-name">المدير</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-area">
+            <!-- Dashboard Page -->
+            <div class="page-content" id="dashboard-page">
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: hsla(22, 75%, 48%, 0.1); color: hsl(22, 75%, 48%);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-appointments">0</h3>
+                            <p>إجمالي المواعيد</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 12% هذا الشهر
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: hsla(120, 50%, 50%, 0.1); color: hsl(120, 50%, 40%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="confirmed-appointments">0</h3>
+                            <p>مواعيد موافق عليها</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 8% هذا الشهر
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: hsla(45, 100%, 50%, 0.1); color: hsl(45, 100%, 40%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pending-appointments">0</h3>
+                            <p>مواعيد قيد الانتظار</p>
+                            <span class="stat-change negative">
+                                <i class="fas fa-arrow-down"></i> 5% هذا الشهر
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: hsla(220, 75%, 48%, 0.1); color: hsl(220, 75%, 48%);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-patients">0</h3>
+                            <p>إجمالي المرضى</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 15% هذا الشهر
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Tables Row -->
+                <div class="dashboard-grid">
+                    <!-- Today's Appointments -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>مواعيد اليوم</h3>
+                            <a href="#appointments" class="view-all-link" data-page="appointments">عرض الكل</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>المريض</th>
+                                            <th>الطبيب</th>
+                                            <th>الوقت</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="today-appointments-tbody">
+                                        <!-- البيانات ستُحمّل من JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>النشاط الأخير</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list" id="activity-list">
+                                <div class="text-center" style="padding: 20px;">
+                                    <p>جاري التحميل...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div class="page-content" id="appointments-page">
+                <div class="page-header">
+                    <h2>إدارة المواعيد</h2>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>التاريخ:</label>
+                        <input type="date" id="filter-date" class="filter-input">
+                    </div>
+                    <div class="filter-group">
+                        <label>الطبيب:</label>
+                        <select id="filter-doctor" class="filter-input">
+                            <option value="">جميع الأطباء</option>
+                            <option value="د. علي">د. علي</option>
+                            <option value="د. أحمد">د. أحمد</option>
+                            <option value="د. خالد">د. خالد</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>الحالة:</label>
+                        <select id="filter-status" class="filter-input">
+                            <option value="">جميع الحالات</option>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="approved">موافق عليه</option>
+                            <option value="rejected">مرفوض</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                    </div>
+                    <button class="btn-secondary" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i>
+                        تطبيق الفلاتر
+                    </button>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>المريض</th>
+                                        <th>الطبيب</th>
+                                        <th>التاريخ</th>
+                                        <th>الوقت</th>
+                                        <th>السبب</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointments-tbody">
+                                    <!-- البيانات ستُحمّل من JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Page -->
+            <div class="page-content" id="patients-page">
+                <div class="page-header">
+                    <h2>إدارة المرضى</h2>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>الهاتف</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>عدد المواعيد</th>
+                                    </tr>
+                                </thead>
+                                    <tbody id="patients-tbody">
+                                        <!-- البيانات ستُحمّل من JavaScript -->
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctors Page -->
+            <div class="page-content" id="doctors-page">
+                <div class="page-header">
+                    <h2>إدارة الأطباء</h2>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>التخصص</th>
+                                        <th>الهاتف</th>
+                                        <th>عدد المواعيد</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="doctors-tbody">
+                                    <!-- البيانات ستُحمّل من JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Appointment Status Update Modal -->
+    <div class="modal" id="appointment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">تعديل حالة الموعد</h3>
+                <button class="modal-close" onclick="closeModal('appointment-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="appointment-form-modal">
+                    <input type="hidden" id="appointment-id-modal">
+                    <div class="form-group">
+                        <label>الحالة</label>
+                        <select id="status-modal" required>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="approved">موافق عليه</option>
+                            <option value="rejected">مرفوض</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('appointment-modal')">إلغاء</button>
+                <button class="btn-primary" onclick="saveAppointment()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Appointment Confirmation Modal -->
+    <div class="modal" id="delete-appointment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>حذف الموعد</h3>
+                <button class="modal-close" onclick="closeModal('delete-appointment-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-exclamation-triangle"
+                        style="font-size: 48px; color: hsl(0, 70%, 50%); margin-bottom: 15px;"></i>
+                    <p style="font-size: 18px; margin-bottom: 10px;">هل أنت متأكد من حذف هذا الموعد؟</p>
+                    <p style="color: #666; font-size: 14px;">لا يمكن التراجع عن هذا الإجراء</p>
+                </div>
+                <input type="hidden" id="delete-appointment-id">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('delete-appointment-modal')">إلغاء</button>
+                <button class="btn-delete" onclick="confirmDeleteAppointment()"
+                    style="background: hsl(0, 70%, 50%); color: white;">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal" id="logout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تسجيل الخروج</h3>
+                <button class="modal-close" onclick="closeModal('logout-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-sign-out-alt"
+                        style="font-size: 48px; color: hsl(0, 70%, 50%); margin-bottom: 15px;"></i>
+                    <p style="font-size: 18px; margin-bottom: 10px;">هل أنت متأكد من تسجيل الخروج؟</p>
+                    <p style="color: #666; font-size: 14px;">سيتم إغلاق الجلسة الحالية</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('logout-modal')">إلغاء</button>
+                <button class="btn-delete" onclick="confirmLogout()"
+                    style="background: hsl(0, 70%, 50%); color: white;">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin-script.js"></script>
+</body>
+
+</html>

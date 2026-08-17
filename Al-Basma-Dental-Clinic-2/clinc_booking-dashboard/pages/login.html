@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - لوحة تحكم Al-Basma Clinic</title>
+    <link rel="stylesheet" href="../css/admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <!-- Role Selection Screen -->
+        <div class="role-selection-screen" id="role-selection-screen">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo-large">
+                        <i class="fas fa-tooth"></i>
+                        <h1>Al-Basma Clinic</h1>
+                    </div>
+                    <p>اختر نوع الحساب</p>
+                </div>
+
+                <div class="role-cards-container">
+                    <div class="role-card" data-role="admin" onclick="selectRole('admin')">
+                        <div class="role-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3>أدمن</h3>
+                        <p>لوحة تحكم الإدارة</p>
+                    </div>
+
+                    <div class="role-card" data-role="doctor" onclick="selectRole('doctor')">
+                        <div class="role-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>طبيب</h3>
+                        <p>لوحة تحكم الطبيب</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Form Screen -->
+        <div class="login-form-screen hidden" id="login-form-screen">
+            <div class="login-card">
+                <div class="login-header">
+                    <button class="back-btn" onclick="goBackToRoleSelection()">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div class="logo-large">
+                        <i class="fas fa-tooth"></i>
+                        <h1>Al-Basma Clinic</h1>
+                    </div>
+                    <p id="login-title">تسجيل الدخول</p>
+                </div>
+
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i>
+                            رقم الهاتف
+                        </label>
+                        <input type="tel" id="phone" name="phone" required autocomplete="tel"
+                            placeholder="أدخل رقم الهاتف">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور
+                        </label>
+                        <input type="password" id="password" name="password" required autocomplete="current-password"
+                            placeholder="أدخل كلمة المرور">
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me">
+                            <span>تذكرني</span>
+                        </label>
+                        <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <p>© 2023 Al-Basma Clinic. جميع الحقوق محفوظة.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin-script.js"></script>
+    <script>
+        let selectedRole = null;
+
+        function selectRole(role) {
+            selectedRole = role;
+            const roleSelection = document.getElementById('role-selection-screen');
+            const loginForm = document.getElementById('login-form-screen');
+            const loginTitle = document.getElementById('login-title');
+
+            // Hide role selection and show login form
+            roleSelection.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+
+            // Update login title based on role
+            if (role === 'admin') {
+                loginTitle.textContent = 'تسجيل الدخول - الأدمن';
+            } else {
+                loginTitle.textContent = 'تسجيل الدخول - الطبيب';
+            }
+        }
+
+        function goBackToRoleSelection() {
+            const roleSelection = document.getElementById('role-selection-screen');
+            const loginForm = document.getElementById('login-form-screen');
+
+            loginForm.classList.add('hidden');
+            roleSelection.classList.remove('hidden');
+
+            // Reset form
+            document.getElementById('login-form').reset();
+            selectedRole = null;
+        }
+
+        // Store selected role for login process
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    // Store selected role in a hidden input or use it in handleLogin
+                    if (selectedRole) {
+                        // This will be used in admin-script.js handleLogin function
+                        window.selectedRole = selectedRole;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
